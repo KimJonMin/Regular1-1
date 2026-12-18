@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- 휴대폰에서도 화면 폭에 맞게 보이도록 하는 설정 (반응형의 출발점) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>김종민 | 자기소개 포트폴리오</title>
+  <!-- 외부 스타일시트 연결 -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 외부 JS 연결: defer = HTML을 다 읽은 뒤에 실행 -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== 머리말: 로고 + 메뉴 + 다크모드 버튼 ===== -->
+  <header class="header" id="header">
+    <nav class="nav">
+      <a href="#hero" class="logo">김종민</a>
+
+      <!-- 햄버거 버튼 (모바일에서만 보임) -->
+      <button type="button" class="hamburger" id="hamburger" aria-label="메뉴 열기">☰</button>
+
+      <!-- 앵커 링크: href="#아이디" 로 각 섹션으로 이동 -->
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="다크 모드 전환">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Hero: 첫인사 + CTA 버튼 ===== -->
+    <section id="hero" class="hero">
+      <p class="hero-hello">Hello!</p>
+      <h1>저는 <span class="accent">김종민</span>입니다.</h1>
+      <p class="hero-sub">압력용기 설계 엔지니어, 지금은 웹 개발을 배우고 있습니다.</p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Contact</a>
+      </div>
+    </section>
+
+    <!-- ===== About: 자기소개 + 프로필 이미지 ===== -->
+    <section id="about" class="section fade-in">
+      <h2>About Me</h2>
+      <div class="about-box">
+        <img src="images/profile.svg" alt="김종민의 프로필 사진" class="profile-img">
+        <p>압력용기 설계 일을 해 왔습니다. 지금은 코디세이 과정에서 HTML, CSS, JavaScript로 웹을 처음부터 만들어 보며 배우고 있습니다.</p>
+      </div>
+    </section>
+
+    <!-- ===== Skills: 기술 스택 목록 ===== -->
+    <section id="skills" class="section fade-in">
+      <h2>Skills</h2>
+      <ul class="skill-list">
+        <li>압력용기 설계</li>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Python</li>
+        <li>Git / GitHub</li>
+      </ul>
+    </section>
+
+    <!-- ===== Projects: GitHub API로 카드를 채우는 자리 ===== -->
+    <section id="projects" class="section fade-in">
+      <h2>Projects</h2>
+      <!-- 상태 문구(로딩/에러/빈 상태)가 표시되는 곳 -->
+      <div class="project-status" id="projectStatus"></div>
+      <!-- 성공 시 카드가 들어가는 곳 (Grid) -->
+      <div class="project-grid" id="projectGrid"></div>
+    </section>
+
+    <!-- ===== Contact: 문의 폼 ===== -->
+    <section id="contact" class="section fade-in">
+      <h2>Contact</h2>
+      <!-- novalidate: 브라우저 기본 검사 대신 직접 만든 JS 검사를 사용 -->
+      <form class="contact-form" id="contactForm" novalidate>
+        <!-- label의 for 값 = input의 id 값 → 서로 연결 -->
+        <label for="name">이름</label>
+        <input type="text" id="name" name="name">
+        <p class="error-msg" id="nameError"></p>
+
+        <label for="email">이메일</label>
+        <input type="email" id="email" name="email">
+        <p class="error-msg" id="emailError"></p>
+
+        <label for="message">메시지</label>
+        <textarea id="message" name="message" rows="5"></textarea>
+        <p class="error-msg" id="messageError"></p>
+
+        <button type="submit" class="btn">Send</button>
+        <p class="success-msg" id="successMsg"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===== Footer: 저작권 + 소셜 링크 ===== -->
+  <footer class="footer">
+    <p>© 2026 김종민</p>
+    <a href="https://github.com/[GitHub아이디]" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <!-- 맨 위로 버튼 (처음엔 숨김) -->
+  <button type="button" class="scroll-top" id="scrollTop" aria-label="맨 위로 이동">↑</button>
+
+</body>
+</html>
